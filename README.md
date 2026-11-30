@@ -9,7 +9,7 @@ Professional portfolio and client inquiry platform for **Bilal Shahid**, a TikTo
 - **Framework:** Next.js 16 (App Router), React 19, TypeScript
 - **Styling:** Tailwind CSS v4 (`@tailwindcss/postcss`)
 - **Validation & Email:** Zod + Brevo Transactional Email API (`/api/contact`)
-- **Testing & Quality:** Vitest, Playwright, `@axe-core/playwright`, ESLint
+- **Tooling:** ESLint, TypeScript
 
 ## Routes
 
@@ -45,8 +45,6 @@ Professional portfolio and client inquiry platform for **Bilal Shahid**, a TikTo
 - `npm run start` — Serve production build
 - `npm run lint` — Run ESLint across the repository
 - `npm run typecheck` — Run TypeScript type checking (`tsc --noEmit`)
-- `npm test` — Run unit tests (`vitest run`)
-- `npm run test:e2e` — Run Playwright end-to-end tests
 
 ## License
 
