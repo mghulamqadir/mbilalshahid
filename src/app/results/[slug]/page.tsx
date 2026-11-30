@@ -14,7 +14,7 @@ import { CampaignSnapshot } from "@/components/case-studies/campaign-snapshot";
 import { CampaignNarrative } from "@/components/case-studies/campaign-narrative";
 import { EvidenceGallery } from "@/components/case-studies/evidence-gallery";
 import { RelatedCaseStudies } from "@/components/case-studies/related-case-studies";
-import { siteRoutes } from "@/content/navigation";
+import { buildContactUrl } from "@/content/profile-data";
 
 export async function generateStaticParams() {
   const cases = await getAllCases();
@@ -166,7 +166,7 @@ export default async function CaseStudyDetailPage({
             </div>
 
             {/* Sidebar Column: Creators, Governance & Direct Action */}
-            <aside aria-label="Campaign Highlights & Roster" className="lg:col-span-4 space-y-8 sticky top-28">
+            <aside aria-label="Campaign Highlights & Roster" className="lg:col-span-4 space-y-8">
               {/* Featured Creators & Affiliates Roster */}
               {legacyStudy.topCreators && legacyStudy.topCreators.length > 0 && (
                 <div className="bg-[#FFFCF8] border border-[#DDD3D7] rounded-2xl p-6 sm:p-7 shadow-xs">
@@ -237,18 +237,18 @@ export default async function CaseStudyDetailPage({
               </div>
 
               {/* Quick Inquiry Consultation Action */}
-              <div className="bg-[#35172F] text-[#FAF8F4] rounded-2xl p-6 sm:p-7 shadow-md">
+              <div className="bg-[#35172F] text-[#FAF8F4] rounded-2xl p-6 sm:p-7 shadow-md lg:sticky lg:top-24">
                 <span className="text-[10px] uppercase font-semibold tracking-wider text-[#DCC9DA] block mb-2">
                   Growth Consultation
                 </span>
-                <h4 className="font-editorial text-xl font-semibold mb-2">
+                <h3 className="font-editorial text-xl font-semibold mb-2">
                   Run a Similar Campaign for Your Brand
-                </h4>
+                </h3>
                 <p className="text-xs text-[#DCC9DA] leading-relaxed font-light mb-5">
                   Have an apparel, sports nutrition, jewellery, or beauty brand? Let&apos;s discuss custom commission tiers and creator pipelines.
                 </p>
                 <Link
-                  href={`${siteRoutes.contact}?service=${encodeURIComponent(dossier.sector)}`}
+                  href={buildContactUrl("affiliate_growth")}
                   className="inline-flex items-center justify-center w-full py-3 rounded-full font-semibold text-xs bg-[#FAF8F4] text-[#35172F] hover:bg-[#DCC9DA] transition-colors"
                 >
                   <span>Request a Strategy Consultation</span>

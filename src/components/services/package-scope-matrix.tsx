@@ -82,7 +82,11 @@ function formatCellValue(value: string) {
     );
   }
   if (value === "—") {
-    return <span className="text-[#DDD3D7] font-bold">—</span>;
+    return (
+      <span className="text-[#746970] font-medium" aria-label="Not included">
+        —
+      </span>
+    );
   }
   return <span>{value}</span>;
 }

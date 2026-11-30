@@ -78,7 +78,7 @@ export function SiteHeader() {
           ref={menuButtonRef}
           type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="flex p-2 md:hidden text-[#241B24] hover:text-[#51284B] focus:outline-none"
+          className="flex items-center justify-center min-h-[44px] min-w-[44px] p-2.5 md:hidden text-[#241B24] hover:text-[#51284B] focus:outline-none"
           aria-expanded={mobileMenuOpen}
           aria-controls="mobile-navigation-drawer"
           aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}

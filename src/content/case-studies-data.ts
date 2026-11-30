@@ -297,7 +297,7 @@ export const canonicalDossiers: Record<string, CanonicalDossier> = {
         { value: "210", label: "LIVE Streams" },
         { value: "9,337", label: "Items Sold" },
       ],
-      thumbnail: "/media/cases/thumb-apparel-q4.png",
+      thumbnail: "/media/cases/thumb-apparel-q4.webp",
     },
   },
 
@@ -419,7 +419,7 @@ export const canonicalDossiers: Record<string, CanonicalDossier> = {
         { value: "475", label: "Active Affiliates" },
         { value: "747", label: "Videos Posted" },
       ],
-      thumbnail: "/media/cases/thumb-sports-nutrition.png",
+      thumbnail: "/media/cases/thumb-sports-nutrition.webp",
     },
   },
 
@@ -541,7 +541,7 @@ export const canonicalDossiers: Record<string, CanonicalDossier> = {
         { value: "$22.4K", label: "Affiliate GMV" },
         { value: "57.60%", label: "Post Rate" },
       ],
-      thumbnail: "/media/cases/thumb-premium-apparel.png",
+      thumbnail: "/media/cases/thumb-premium-apparel.webp",
     },
   },
 
@@ -663,7 +663,7 @@ export const canonicalDossiers: Record<string, CanonicalDossier> = {
         { value: "52.37%", label: "Post Rate" },
         { value: "$14.7K", label: "Total GMV" },
       ],
-      thumbnail: "/media/cases/thumb-jewellery.png",
+      thumbnail: "/media/cases/thumb-jewellery.webp",
     },
   },
 
@@ -785,7 +785,7 @@ export const canonicalDossiers: Record<string, CanonicalDossier> = {
         { value: "188", label: "Samples Shipped" },
         { value: "70.4K", label: "Creators Reached" },
       ],
-      thumbnail: "/media/cases/thumb-beauty.png",
+      thumbnail: "/media/cases/thumb-beauty.webp",
     },
   },
 };

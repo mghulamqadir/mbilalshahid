@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter, Caveat } from "next/font/google";
+import { Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -14,12 +14,6 @@ const playfair = Playfair_Display({
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
-  display: "swap",
-});
-
-const caveat = Caveat({
-  subsets: ["latin"],
-  variable: "--font-handwriting",
   display: "swap",
 });
 
@@ -43,10 +37,10 @@ export const metadata: Metadata = {
     url: siteUrl,
     images: [
       {
-        url: "/media/cases/thumb-apparel-q4.png",
+        url: "/media/og-portfolio.png",
         width: 1200,
         height: 630,
-        alt: "Bilal Shahid — TikTok Shop Growth Specialist",
+        alt: "Bilal Shahid — TikTok Shop Growth & Creator Affiliate Specialist",
       },
     ],
   },
@@ -55,7 +49,7 @@ export const metadata: Metadata = {
     title: "TikTok Shop Growth Specialist for US & UK Brands | Bilal Shahid",
     description:
       "Bilal Shahid helps US and UK consumer brands with TikTok Shop operations, creator affiliate programs, sampling, and performance-led commerce.",
-    images: ["/media/cases/thumb-apparel-q4.png"],
+    images: ["/media/og-portfolio.png"],
   },
 };
 
@@ -81,7 +75,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${playfair.variable} ${inter.variable} ${caveat.variable}`}>
+    <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
       <head>
         <script
           type="application/ld+json"

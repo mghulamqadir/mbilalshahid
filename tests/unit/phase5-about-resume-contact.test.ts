@@ -1,15 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { siteRoutes } from "@/content/navigation";
 import {
-  professionalProfile,
-  aboutPageContent,
-  verifiedExperience,
-  selectedAchievements,
-  coreCompetencies,
-  verifiedEducation,
-  additionalProjects,
-  contactFAQs,
-  serviceOptions,
   getSelectedService,
   buildContactUrl,
 } from "@/content/profile-data";
@@ -39,28 +30,30 @@ describe("Phase 5 — About, Résumé & Contact Lead Qualification", () => {
 
     it("presents verified employment in reverse-chronological order", async () => {
       const exp = await getVerifiedExperience();
-      expect(exp.length).toBeGreaterThanOrEqual(3);
+      expect(exp.length).toBeGreaterThanOrEqual(4);
 
       expect(exp[0].employer).toBe("Technisia");
       expect(exp[0].period).toBe("Mar 2025 – Sep 2026");
 
       expect(exp[1].employer).toBe("Blue Star Manufacturing");
-      expect(exp[1].period).toBe("Jan 2022 – Feb 2025");
+      expect(exp[1].title).toBe("TikTok Shop Executive");
+      expect(exp[1].period).toBe("Sep 2023 – Feb 2025");
 
-      expect(exp[2].employer).toBe("iKara E Solution");
-      expect(exp[2].period).toBe("Aug 2020 – Dec 2021");
+      expect(exp[2].employer).toBe("Blue Star Manufacturing");
+      expect(exp[2].title).toBe("Amazon Executive");
+      expect(exp[2].period).toBe("Jan 2023 – Sep 2024");
+
+      expect(exp[3].employer).toBe("iKara E Solution");
+      expect(exp[3].period).toBe("Aug 2021 – Jan 2023");
     });
 
-    it("verifies COMSATS MBA and BS degrees", async () => {
+    it("verifies COMSATS MBA degree", async () => {
       const edu = await getVerifiedEducation();
-      expect(edu).toHaveLength(2);
+      expect(edu).toHaveLength(1);
 
       expect(edu[0].degree).toContain("Master of Business Administration (MBA)");
       expect(edu[0].institution).toContain("COMSATS University");
-      expect(edu[0].period).toBe("2019 – 2021");
-
-      expect(edu[1].degree).toContain("Bachelor of Science in Business Administration");
-      expect(edu[1].institution).toContain("COMSATS University");
+      expect(edu[0].period).toBe("Aug 2021 – Jul 2023");
     });
   });
 

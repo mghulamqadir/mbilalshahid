@@ -14,6 +14,7 @@ interface MobileNavigationProps {
 export function MobileNavigation({ isOpen, onClose }: MobileNavigationProps) {
   const pathname = usePathname();
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (isOpen) {
@@ -22,6 +23,24 @@ export function MobileNavigation({ isOpen, onClose }: MobileNavigationProps) {
       function handleKeyDown(e: KeyboardEvent) {
         if (e.key === "Escape") {
           onClose();
+          return;
+        }
+        if (e.key === "Tab" && drawerRef.current) {
+          const focusable = Array.from(
+            drawerRef.current.querySelectorAll<HTMLElement>(
+              'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+            )
+          );
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (!first || !last) return;
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
         }
       }
       window.addEventListener("keydown", handleKeyDown);
@@ -33,11 +52,12 @@ export function MobileNavigation({ isOpen, onClose }: MobileNavigationProps) {
 
   return (
     <div
+      ref={drawerRef}
       id="mobile-navigation-drawer"
       role="dialog"
       aria-modal="true"
       aria-label="Site Navigation"
-      className="md:hidden border-b border-[#DDD3D7] bg-[#FAF8F4] px-6 py-6 shadow-xl animate-fadeIn"
+      className="md:hidden border-b border-[#DDD3D7] bg-[#FAF8F4] px-6 py-6 shadow-xl"
     >
       <nav className="flex flex-col gap-3 text-base font-medium text-[#241B24]">
         {primaryNavigation.map((item, idx) => {
@@ -71,14 +91,14 @@ export function MobileNavigation({ isOpen, onClose }: MobileNavigationProps) {
           <Link
             href={siteRoutes.process}
             onClick={onClose}
-            className="hover:text-[#35172F] transition-colors"
+            className="inline-flex items-center min-h-[44px] py-2 hover:text-[#35172F] transition-colors"
           >
             How I Work &rarr;
           </Link>
           <Link
             href={siteRoutes.resume}
             onClick={onClose}
-            className="hover:text-[#35172F] transition-colors"
+            className="inline-flex items-center min-h-[44px] py-2 hover:text-[#35172F] transition-colors"
           >
             Résumé &rarr;
           </Link>

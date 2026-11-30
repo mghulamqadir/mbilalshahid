@@ -131,7 +131,7 @@ export const site = {
   experienceYears: "4+",
   maxShopsParallel: "5",
   disclaimer: "Independent specialist. Not affiliated with, endorsed by, or sponsored by TikTok.",
-  linkedin: "https://www.linkedin.com/in/bilalshahid-tiktokshop/", // placeholder — owner to update
+  linkedin: "https://www.linkedin.com/in/mbilalshahid/",
   twitter: undefined,
   routes: siteRoutes,
   primaryCTA,
@@ -324,7 +324,7 @@ export const cases: CaseStudy[] = [
       { handle: "@jp.field.tested", note: "High AOV bundle converter" },
     ],
     cardData: {
-      thumbnail: "/media/cases/thumb-apparel-q4.png",
+      thumbnail: "/media/cases/thumb-apparel-q4.webp",
       pillTag: "Contemporary Apparel",
       cardTitle: "US Apparel Brand (Q4)",
       primaryValue: "$616,780",
@@ -401,7 +401,7 @@ export const cases: CaseStudy[] = [
       { handle: "@kayla_wellnesfinds", gmv: 3990, note: "Wellness and supplement reviewer" },
     ],
     cardData: {
-      thumbnail: "/media/cases/thumb-sports-nutrition.png",
+      thumbnail: "/media/cases/thumb-sports-nutrition.webp",
       pillTag: "Sports Nutrition",
       cardTitle: "US Sports Nutrition",
       primaryValue: "$91,030",
@@ -478,7 +478,7 @@ export const cases: CaseStudy[] = [
       { handle: "@sabinagilman1998", gmv: 837, note: "Fashion try-on showcase" },
     ],
     cardData: {
-      thumbnail: "/media/cases/thumb-premium-apparel.png",
+      thumbnail: "/media/cases/thumb-premium-apparel.webp",
       pillTag: "Premium Apparel",
       cardTitle: "US Premium Apparel",
       primaryValue: "$129K",
@@ -557,7 +557,7 @@ export const cases: CaseStudy[] = [
       { handle: "@annaschae.finds", note: "Jewellery-native creator with strong niche authority" },
     ],
     cardData: {
-      thumbnail: "/media/cases/thumb-jewellery.png",
+      thumbnail: "/media/cases/thumb-jewellery.webp",
       pillTag: "Fine Jewellery",
       cardTitle: "US Jewellery Brand",
       primaryValue: "$14.7K",
@@ -635,7 +635,7 @@ export const cases: CaseStudy[] = [
       { handle: "@marora.tk11", gmv: 99, note: "Everyday essentials tester" },
     ],
     cardData: {
-      thumbnail: "/media/cases/thumb-beauty.png",
+      thumbnail: "/media/cases/thumb-beauty.webp",
       pillTag: "Beauty",
       cardTitle: "US Beauty Brand",
       primaryValue: "$7.5K",

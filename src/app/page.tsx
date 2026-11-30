@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     url: "https://mbilalshahid.vercel.app/",
     images: [
       {
-        url: "/media/cases/thumb-apparel-q4.png",
+        url: "/media/og-portfolio.png",
         width: 1200,
         height: 630,
         alt: "Bilal Shahid — TikTok Shop Growth Portfolio",
@@ -210,7 +210,7 @@ export default function HomePage() {
                 className="bg-white border border-[#EAE1E6] rounded-2xl overflow-hidden hover:shadow-xl hover:border-[#2D1627]/40 transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
-                  <div className="relative aspect-[16/8] w-full overflow-hidden bg-[#F2ECE9]">
+                  <div className="relative aspect-[3/1] w-full overflow-hidden bg-[#F2ECE9]">
                     <Image
                       src={cs.thumbnail}
                       alt={`${cs.title} — ${cs.categoryTag}`}

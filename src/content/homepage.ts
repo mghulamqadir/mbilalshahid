@@ -56,7 +56,7 @@ export const homeHeroContent = {
   },
   portraitCaption: "Bilal Shahid — TikTok Shop Growth & Creator Affiliate Specialist",
   portraitSrc: "/media/portrait/bilal-shahid.png",
-  portraitTransparentSrc: "/media/bilal-transparent.png",
+  portraitTransparentSrc: "/media/bilal-transparent.webp",
 } as const;
 
 export const homeCredibilityProof = {
@@ -109,7 +109,7 @@ export const homeFeaturedCases = {
       description:
         "A coordinated creator-video and LIVE-streaming program during the Q4 shopping period.",
       href: `${siteRoutes.results}/contemporary-apparel-q4`,
-      thumbnail: "/media/cases/thumb-apparel-q4.png",
+      thumbnail: "/media/cases/thumb-apparel-q4.webp",
     },
     {
       id: "sports-nutrition",
@@ -122,7 +122,7 @@ export const homeFeaturedCases = {
       description:
         "A creator affiliate program with a reported 95.47% affiliate revenue share.",
       href: `${siteRoutes.results}/sports-nutrition-affiliate-first`,
-      thumbnail: "/media/cases/thumb-sports-nutrition.png",
+      thumbnail: "/media/cases/thumb-sports-nutrition.webp",
     },
     {
       id: "premium-apparel",
@@ -135,7 +135,7 @@ export const homeFeaturedCases = {
       description:
         "$129K total shop GMV, including $22.4K affiliate-attributed GMV, during the reported period.",
       href: `${siteRoutes.results}/premium-apparel-lean-sampling`,
-      thumbnail: "/media/cases/thumb-premium-apparel.png",
+      thumbnail: "/media/cases/thumb-premium-apparel.webp",
     },
   ] as HomepageCaseStudyPreview[],
 } as const;
@@ -196,7 +196,7 @@ export const homeAboutPreview = {
     label: "More About Bilal",
     href: siteRoutes.about,
   },
-  portraitSrc: "/media/portrait/about-card-clean.png",
+  portraitSrc: "/media/portrait/about-card-clean.webp",
 } as const;
 
 export const homeProcessPreview = {

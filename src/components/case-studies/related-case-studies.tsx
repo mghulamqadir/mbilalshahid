@@ -54,7 +54,7 @@ export function RelatedCaseStudies({
               className="card-editorial bg-[#FAF8F4] border border-[#DDD3D7] rounded-2xl overflow-hidden flex flex-col justify-between group hover:border-[#51284B] hover:shadow-xl transition-all duration-300"
             >
               <div>
-                <div className="relative aspect-[16/8] w-full overflow-hidden bg-[#F2ECE9]">
+                <div className="relative aspect-[3/1] w-full overflow-hidden bg-[#F2ECE9]">
                   <Image
                     src={study.cardData.thumbnail}
                     alt={`${study.title} — ${study.cardData.pillTag}`}
@@ -62,9 +62,6 @@ export function RelatedCaseStudies({
                     sizes="(max-width: 768px) 100vw, 500px"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute top-3 left-3 bg-[#FAF8F4]/90 backdrop-blur-xs px-2.5 py-1 rounded text-[10px] font-semibold uppercase tracking-wider text-[#51284B] border border-[#DDD3D7]/60">
-                    {study.cardData.pillTag}
-                  </div>
                 </div>
 
                 <div className="p-6">

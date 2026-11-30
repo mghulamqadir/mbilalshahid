@@ -23,6 +23,7 @@ export function ImageLightbox({ src, alt, title, description }: ImageLightboxPro
   );
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
+  const wasOpenRef = useRef(false);
 
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
@@ -47,12 +48,16 @@ export function ImageLightbox({ src, alt, title, description }: ImageLightboxPro
       }
     }
     if (isOpen) {
+      wasOpenRef.current = true;
       document.body.style.overflow = "hidden";
       window.addEventListener("keydown", handleKeyDown);
       dialogRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
     } else {
       document.body.style.overflow = "";
-      triggerRef.current?.focus();
+      if (wasOpenRef.current) {
+        wasOpenRef.current = false;
+        triggerRef.current?.focus();
+      }
     }
     return () => {
       document.body.style.overflow = "";

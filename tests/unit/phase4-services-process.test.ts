@@ -2,19 +2,12 @@ import { describe, it, expect } from "vitest";
 import { siteRoutes } from "@/content/navigation";
 import {
   servicePackages,
-  packageScopeMatrix,
   operationalCapabilities,
   engagementTerms,
   getServiceContactUrl,
   servicesHeroContent,
 } from "@/content/services-data";
-import {
-  processFrameworkSteps,
-  retainerRoadmap,
-  launchProjectTimeline,
-  reportingAreas,
-  processHeroContent,
-} from "@/content/process-data";
+import { processHeroContent } from "@/content/process-data";
 import {
   getCanonicalServices,
   getPackageScopeMatrix,

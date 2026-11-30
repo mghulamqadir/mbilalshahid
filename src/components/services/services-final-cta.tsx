@@ -7,7 +7,7 @@ export function ServicesFinalCTA() {
   return (
     <section className="py-20 md:py-28 bg-[#35172F] text-[#FAF8F4]">
       <div className="container-editorial max-w-3xl text-center space-y-6">
-        <span className="badge-editorial text-[#DCC9DA] border-[#DCC9DA]/30">
+        <span className="badge-editorial bg-[#51284B]/60 text-[#DCC9DA] border-[#DCC9DA]/30">
           {servicesFinalCTA.eyebrow}
         </span>
 

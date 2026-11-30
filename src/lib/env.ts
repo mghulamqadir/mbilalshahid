@@ -4,7 +4,7 @@ const serverSchema = z.object({
   DATABASE_URI: z.string().min(1).optional(),
   PAYLOAD_SECRET: z.string().min(32).optional(),
   NEXT_PUBLIC_SITE_URL: z.url().default("http://localhost:3000"),
-  ADMIN_EMAILS: z.string().default("ghulamqadir1843@gmail.com"),
+  ADMIN_EMAILS: z.string().optional(),
   INTEGRATION_ENCRYPTION_KEY: z.string().optional(),
   BREVO_API_KEY: z.string().optional(),
   BREVO_SENDER_EMAIL: z.email().optional(),
@@ -17,7 +17,8 @@ const serverSchema = z.object({
 
 export const env = serverSchema.parse(process.env);
 export const adminEmails = new Set(
-  env.ADMIN_EMAILS.split(",")
+  (env.ADMIN_EMAILS ?? "")
+    .split(",")
     .map((email) => email.trim().toLowerCase())
     .filter(Boolean)
 );

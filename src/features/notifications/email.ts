@@ -14,6 +14,11 @@ export async function sendTransactional(message: Message) {
   }
 
   const recipientEmail = message.to || "bilalshahid1609@gmail.com";
+  const configuredCc = env.ADMIN_EMAILS?.split(",")[0]?.trim();
+  const ccList =
+    configuredCc && configuredCc.toLowerCase() !== recipientEmail.toLowerCase()
+      ? [{ email: configuredCc }]
+      : undefined;
 
   try {
     const response = await fetch("https://api.brevo.com/v3/smtp/email", {
@@ -26,7 +31,7 @@ export async function sendTransactional(message: Message) {
       body: JSON.stringify({
         sender: { email: env.BREVO_SENDER_EMAIL, name: env.BREVO_SENDER_NAME },
         to: [{ email: recipientEmail, name: "Bilal Shahid" }],
-        cc: env.ADMIN_EMAILS ? [{ email: env.ADMIN_EMAILS.split(",")[0].trim() }] : undefined,
+        cc: ccList,
         subject: message.subject,
         textContent: message.text,
         htmlContent: message.html,

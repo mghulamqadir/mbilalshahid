@@ -60,9 +60,9 @@ export function ReportingOverview() {
             KPI SCHEMA
           </div>
           <div className="space-y-2 text-xs text-[#746970] leading-relaxed">
-            <h4 className="font-editorial text-base text-[#241B24] font-semibold">
+            <h3 className="font-editorial text-base text-[#241B24] font-semibold">
               Standardized KPI Data Model
-            </h4>
+            </h3>
             <p>
               Every reported KPI in weekly and monthly client scorecards supports:{" "}
               <code className="text-[#51284B] bg-[#EEE5E1] px-1.5 py-0.5 rounded font-mono">label</code>,{" "}

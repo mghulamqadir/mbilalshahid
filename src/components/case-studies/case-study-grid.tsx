@@ -73,7 +73,7 @@ export function CaseStudyGrid({ dossiers }: CaseStudyGridProps) {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`px-4 py-2.5 rounded-full text-xs font-medium transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#51284B]/40 ${
+                className={`inline-flex items-center min-h-[44px] px-4 py-2.5 rounded-full text-xs font-medium transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#51284B]/40 ${
                   isSelected
                     ? "bg-[#35172F] text-[#FAF8F4] shadow-sm font-semibold"
                     : "bg-[#FFFCF8] text-[#241B24] border border-[#DDD3D7] hover:border-[#51284B] hover:bg-[#FAF5F2]"
@@ -94,7 +94,7 @@ export function CaseStudyGrid({ dossiers }: CaseStudyGridProps) {
             >
               <div>
                 {/* Thumbnail Image */}
-                <div className="relative aspect-[16/8] w-full overflow-hidden bg-[#F2ECE9]">
+                <div className="relative aspect-[3/1] w-full overflow-hidden bg-[#F2ECE9]">
                   <Image
                     src={study.cardData.thumbnail}
                     alt={`${study.title} — ${study.cardData.pillTag}`}
@@ -102,9 +102,6 @@ export function CaseStudyGrid({ dossiers }: CaseStudyGridProps) {
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute top-3 left-3 bg-[#FAF8F4]/90 backdrop-blur-xs px-2.5 py-1 rounded text-[10px] font-semibold uppercase tracking-wider text-[#51284B] border border-[#DDD3D7]/60">
-                    {study.cardData.pillTag}
-                  </div>
                 </div>
 
                 {/* Card Content */}

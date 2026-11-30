@@ -46,7 +46,7 @@ export function AboutHero() {
           {/* Genuine Portrait Column */}
           <div className="lg:col-span-5 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-sm rounded-2xl overflow-hidden border border-[#DDD3D7] shadow-lg bg-[#FFFCF8]">
-              <div className="aspect-[4/5] relative w-full">
+              <div className="aspect-square relative w-full">
                 <Image
                   src={professionalProfile.portraitSrc}
                   alt={professionalProfile.portraitAlt}
@@ -57,9 +57,9 @@ export function AboutHero() {
                 />
               </div>
               <div className="p-6 bg-[#FAF8F4] border-t border-[#DDD3D7]">
-                <h3 className="font-editorial text-xl text-[#241B24]">
+                <p className="font-editorial text-xl text-[#241B24]">
                   {professionalProfile.name}
-                </h3>
+                </p>
                 <p className="text-xs text-[#746970] mt-1 font-light">
                   {professionalProfile.headline}
                 </p>

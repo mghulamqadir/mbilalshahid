@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, Suspense } from "react";
+import React, { useState, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -10,11 +10,14 @@ import {
   contactFAQs,
   ServiceValue,
 } from "@/content/profile-data";
+import { contactFormSchema } from "@/features/leads/schema";
 import { CheckIcon, SectionHeading } from "@/components/ui/primitives";
 import { trackEvent } from "@/lib/analytics";
 
 const INPUT_CLASS =
   "w-full px-4 py-3 rounded-lg border border-[#DDD3D7] bg-[#FAF8F4] text-sm text-[#241B24] focus:outline-none focus:ring-2 focus:ring-[#51284B]/30 focus:border-[#51284B] transition-colors";
+const INPUT_ERROR_CLASS =
+  "border-red-500 focus:border-red-600 focus:ring-red-200";
 const LABEL_CLASS =
   "block text-xs font-semibold uppercase tracking-wider text-[#241B24] mb-2";
 
@@ -29,6 +32,8 @@ type FormState = {
   websiteHoneypot: string;
 };
 
+type FieldErrors = Partial<Record<keyof FormState, string>>;
+
 const DEFAULT_FORM: FormState = {
   fullName: "",
   email: "",
@@ -40,30 +45,65 @@ const DEFAULT_FORM: FormState = {
   websiteHoneypot: "",
 };
 
-function ContactFormInner() {
-  const searchParams = useSearchParams();
-  const [formData, setFormData] = useState<FormState>(DEFAULT_FORM);
+function ContactFormFields({ initialService }: { initialService: ServiceValue }) {
+  const [formData, setFormData] = useState<FormState>({
+    ...DEFAULT_FORM,
+    service: initialService,
+  });
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
-  // Preselect service from query string parameter
-  useEffect(() => {
-    const rawSearch = searchParams.toString();
-    if (rawSearch) {
-      const resolved = getSelectedService(rawSearch);
-      setFormData((prev) => ({ ...prev, service: resolved }));
-    }
-  }, [searchParams]);
-
   function update(field: keyof FormState) {
-    return (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
-      setFormData((prev) => ({ ...prev, [field]: e.target.value }));
+    return (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+      const value = e.target.value;
+      setFormData((prev) => ({ ...prev, [field]: value }));
+      if (fieldErrors[field]) {
+        setFieldErrors((prev) => {
+          const next = { ...prev };
+          delete next[field];
+          return next;
+        });
+      }
+    };
   }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setStatus("submitting");
     setErrorMessage("");
+
+    const payload = {
+      fullName: formData.fullName,
+      businessEmail: formData.email,
+      email: formData.email,
+      brandName: formData.brandName,
+      brandWebsite: formData.brandName,
+      websiteUrl: formData.websiteUrl,
+      service: serviceOptions[formData.service]?.label ?? "I'm Not Sure Yet",
+      serviceInterest: serviceOptions[formData.service]?.label ?? "I'm Not Sure Yet",
+      targetMarket: formData.targetMarket,
+      goals: formData.goals,
+      message: formData.goals,
+      websiteHoneypot: formData.websiteHoneypot,
+    };
+
+    const parsed = contactFormSchema.safeParse(payload);
+    if (!parsed.success) {
+      const flat = parsed.error.flatten().fieldErrors;
+      const nextErrors: FieldErrors = {
+        fullName: flat.fullName?.[0],
+        email: flat.email?.[0] ?? flat.businessEmail?.[0],
+        brandName: flat.brandName?.[0] ?? flat.brandWebsite?.[0],
+        goals: flat.goals?.[0] ?? flat.message?.[0],
+      };
+      setFieldErrors(nextErrors);
+      setStatus("error");
+      setErrorMessage("Please review the highlighted required fields and try again.");
+      return;
+    }
+
+    setFieldErrors({});
+    setStatus("submitting");
 
     try {
       trackEvent("audit_form_submit_start", {
@@ -74,20 +114,7 @@ function ContactFormInner() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          fullName: formData.fullName,
-          businessEmail: formData.email,
-          email: formData.email,
-          brandName: formData.brandName,
-          brandWebsite: formData.brandName,
-          websiteUrl: formData.websiteUrl,
-          service: serviceOptions[formData.service]?.label ?? "I'm Not Sure Yet",
-          serviceInterest: serviceOptions[formData.service]?.label ?? "I'm Not Sure Yet",
-          targetMarket: formData.targetMarket,
-          goals: formData.goals,
-          message: formData.goals,
-          websiteHoneypot: formData.websiteHoneypot,
-        }),
+        body: JSON.stringify(payload),
       });
 
       const data = await res.json();
@@ -98,12 +125,22 @@ function ContactFormInner() {
           market: formData.targetMarket,
           service_title: formData.service,
         });
+      } else if (res.status === 400 && data.errors) {
+        setFieldErrors({
+          fullName: data.errors.fullName?.[0],
+          email: data.errors.email?.[0] ?? data.errors.businessEmail?.[0],
+          brandName: data.errors.brandName?.[0] ?? data.errors.brandWebsite?.[0],
+          goals: data.errors.goals?.[0] ?? data.errors.message?.[0],
+        });
+        setStatus("error");
+        trackEvent("audit_form_submit_error");
+        setErrorMessage("Please review the highlighted required fields and try again.");
       } else {
         setStatus("error");
         trackEvent("audit_form_submit_error");
         setErrorMessage(
           data.message ||
-            "Your inquiry couldn't be submitted. Please check your connection and try again, or contact me directly by email."
+            "Your inquiry couldn't be submitted right now. Please try again or email bilalshahid1609@gmail.com directly."
         );
       }
     } catch {
@@ -121,9 +158,9 @@ function ContactFormInner() {
         <div className="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto">
           <CheckIcon className="w-6 h-6" />
         </div>
-        <h3 className="font-editorial text-2xl text-[#241B24]">
+        <h2 className="font-editorial text-2xl text-[#241B24]">
           Your Inquiry Has Been Submitted
-        </h3>
+        </h2>
         <p className="text-xs sm:text-sm text-[#746970] max-w-md mx-auto leading-relaxed font-light">
           Thank you for getting in touch. Your inquiry has been received for review. If there&apos;s a suitable next step, I&apos;ll contact you using the email address you provided.
         </p>
@@ -132,7 +169,8 @@ function ContactFormInner() {
             type="button"
             onClick={() => {
               setStatus("idle");
-              setFormData(DEFAULT_FORM);
+              setFieldErrors({});
+              setFormData({ ...DEFAULT_FORM, service: initialService });
             }}
             className="btn-outline-plum text-xs"
           >
@@ -158,9 +196,9 @@ function ContactFormInner() {
       </div>
 
       <div className="border-b border-[#DDD3D7]/60 pb-4 mb-2">
-        <h3 className="font-editorial text-2xl text-[#241B24]">
+        <h2 className="font-editorial text-2xl text-[#241B24]">
           Tell Me About Your Brand
-        </h3>
+        </h2>
         <p className="text-xs text-[#746970] font-light mt-1">
           Share a few details so I can better understand your current situation.
         </p>
@@ -179,8 +217,15 @@ function ContactFormInner() {
           value={formData.fullName}
           onChange={update("fullName")}
           autoComplete="name"
-          className={INPUT_CLASS}
+          aria-invalid={Boolean(fieldErrors.fullName)}
+          aria-describedby={fieldErrors.fullName ? "fullName-error" : undefined}
+          className={`${INPUT_CLASS} ${fieldErrors.fullName ? INPUT_ERROR_CLASS : ""}`}
         />
+        {fieldErrors.fullName && (
+          <p id="fullName-error" className="mt-1.5 text-xs text-red-700">
+            {fieldErrors.fullName}
+          </p>
+        )}
       </div>
 
       {/* Field 2: Business Email (Required) */}
@@ -196,8 +241,15 @@ function ContactFormInner() {
           value={formData.email}
           onChange={update("email")}
           autoComplete="email"
-          className={INPUT_CLASS}
+          aria-invalid={Boolean(fieldErrors.email)}
+          aria-describedby={fieldErrors.email ? "email-error" : undefined}
+          className={`${INPUT_CLASS} ${fieldErrors.email ? INPUT_ERROR_CLASS : ""}`}
         />
+        {fieldErrors.email && (
+          <p id="email-error" className="mt-1.5 text-xs text-red-700">
+            {fieldErrors.email}
+          </p>
+        )}
       </div>
 
       {/* Field 3: Brand / Company Name (Required) */}
@@ -212,8 +264,15 @@ function ContactFormInner() {
           placeholder="Acme Apparel"
           value={formData.brandName}
           onChange={update("brandName")}
-          className={INPUT_CLASS}
+          aria-invalid={Boolean(fieldErrors.brandName)}
+          aria-describedby={fieldErrors.brandName ? "brandName-error" : undefined}
+          className={`${INPUT_CLASS} ${fieldErrors.brandName ? INPUT_ERROR_CLASS : ""}`}
         />
+        {fieldErrors.brandName && (
+          <p id="brandName-error" className="mt-1.5 text-xs text-red-700">
+            {fieldErrors.brandName}
+          </p>
+        )}
       </div>
 
       {/* Field 4 (Optional): Brand Website or TikTok Shop URL */}
@@ -292,13 +351,20 @@ function ContactFormInner() {
           placeholder="Tell me a little about your brand, current monthly shop revenue, creator outreach challenges, and what support you are looking for..."
           value={formData.goals}
           onChange={update("goals")}
-          className={`${INPUT_CLASS} resize-none`}
+          aria-invalid={Boolean(fieldErrors.goals)}
+          aria-describedby={fieldErrors.goals ? "goals-error" : undefined}
+          className={`${INPUT_CLASS} resize-none ${fieldErrors.goals ? INPUT_ERROR_CLASS : ""}`}
         />
+        {fieldErrors.goals && (
+          <p id="goals-error" className="mt-1.5 text-xs text-red-700">
+            {fieldErrors.goals}
+          </p>
+        )}
       </div>
 
       {/* Error Message */}
       {status === "error" && (
-        <div className="p-3.5 bg-red-50 border border-red-200 rounded-lg text-xs text-red-700 leading-relaxed">
+        <div role="alert" className="p-3.5 bg-red-50 border border-red-200 rounded-lg text-xs text-red-700 leading-relaxed">
           {errorMessage}
         </div>
       )}
@@ -321,6 +387,12 @@ function ContactFormInner() {
       </p>
     </form>
   );
+}
+
+function ContactFormInner() {
+  const searchParams = useSearchParams();
+  const initialService = getSelectedService(searchParams.toString());
+  return <ContactFormFields key={initialService} initialService={initialService} />;
 }
 
 export default function ContactPage() {
@@ -377,11 +449,11 @@ export default function ContactPage() {
                 <span className="text-[10px] uppercase font-semibold text-[#DCC9DA] tracking-wider block">
                   Process Overview
                 </span>
-                <h3 className="font-editorial text-2xl text-[#FAF8F4]">
+                <h2 className="font-editorial text-2xl text-[#FAF8F4]">
                   What Happens Next?
-                </h3>
+                </h2>
 
-                <ol className="space-y-4 text-xs text-[#DCC9DA] list-decimal list-inside leading-relaxed">
+                <ol className="space-y-4 text-xs text-[#DCC9DA] list-none leading-relaxed">
                   <li>
                     <strong className="text-[#FAF8F4]">01 — Your Inquiry Is Reviewed:</strong>{" "}
                     I&apos;ll review the information you provide to understand your shop stage, priorities, and the support you&apos;re looking for.
@@ -406,9 +478,9 @@ export default function ContactPage() {
                 <span className="text-[10px] uppercase font-semibold text-[#51284B] tracking-wider block">
                   Direct Inquiries
                 </span>
-                <h4 className="font-editorial text-xl text-[#241B24]">
+                <h2 className="font-editorial text-xl text-[#241B24]">
                   Prefer to Contact Me Directly?
-                </h4>
+                </h2>
                 <p className="text-xs text-[#746970] leading-relaxed font-light">
                   For the most useful initial discussion, include your brand name, shop URL if available, and a short description of the challenge you&apos;re trying to solve.
                 </p>
